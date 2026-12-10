@@ -1,5 +1,5 @@
 %: %.cpp
-	g++ --std=c++20 -g $< -o bin/$@
+	g++ --std=c++26 -g $< -o bin/$@
 
 %: %.py
 	python3 $<
