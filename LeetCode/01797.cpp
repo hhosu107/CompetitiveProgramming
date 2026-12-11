@@ -15,20 +15,25 @@ public:
     }
 
     void renew(string tokenId, int currentTime) {
-        if (tokens.find(tokenId) != tokens.end()) {
-            if (currentTime - tokens[tokenId] < TIME_TO_LIVE) {
-                tokens[tokenId] = currentTime;
+        auto it = tokens.find(tokenId);
+        if (it != tokens.end()) {
+            if (currentTime - it->second < TIME_TO_LIVE) {
+                it->second = currentTime;
             } else {
-                tokens.erase(tokenId);
+                tokens.erase(it);
             }
         }
     }
 
     int countUnexpiredTokens(int currentTime) {
         int count = 0;
-        for (auto& [tokenId, val] : tokens) {
-            if (currentTime - tokens[tokenId] < TIME_TO_LIVE) {
+        auto it = tokens.begin();
+        while (it != tokens.end()) {
+            if (currentTime - it->second < TIME_TO_LIVE) {
                 count += 1;
+                ++it;
+            } else {
+                it = tokens.erase(it);
             }
         }
         return count;
