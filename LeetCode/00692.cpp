@@ -26,22 +26,22 @@ struct Compare {
         if (a.first == b.first) {
             return a.second < b.second; // first가 같으면 second 기준 오름차순(사전순 앞선 것이 top)
         }
-        return a.first > b.first; // first 기준 내림차순(큰 값이 top)
+        return a.first > b.first; // first 기준 오름차순
     }
 };
 class Solution {
 public:
     vector<string> topKFrequent(vector<string>& words, int k) {
         unordered_map<string, int> frequency;
-        for(auto n: words) {
+        for(auto& n: words) {
             if (frequency.find(n) == frequency.end()) {
                 frequency[n] = 1;
             } else frequency[n]++;
         }
         priority_queue<pair<int, string>, vector<pair<int, string>>, Compare> pq;
         int pq_size = 0;
-        for(auto map_el: frequency) {
-            pq.push(make_pair(map_el.second, map_el.first));
+        for(auto& [word, cnt]: frequency) {
+            pq.push(make_pair(cnt, word));
             pq_size++;
             if (pq_size > k) {
                 pq.pop();
@@ -50,11 +50,12 @@ public:
         }
         vector<string> result(min(pq_size, k), string());
         for(int i=0; i<min(pq_size, k); i++) {
-            auto el = pq.top();
+            auto [cnt, word] = pq.top();
             pq.pop();
-            result[i] = el.second;
+            result[i] = word;
         }
         reverse(result.begin(), result.end());
         return result;
     }
 };
+
