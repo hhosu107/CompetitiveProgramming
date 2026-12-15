@@ -181,7 +181,7 @@ int main() {
     }
 
     // 3. 가변 TTL: MRU가 먼저 만료되고 LRU는 아직 유효한 경우 (2번 O(log N) 설계 선택 시에만 주석 해제)
-    /*
+
     {
         AdCache cache(2);
         cache.put(1, 100, 0, 100);   // expire: 100 (LRU)
@@ -191,7 +191,7 @@ int main() {
         assert(cache.get(2, 10) == -1);
         assert(cache.get(3, 10) == 300);
     }
-    */
+
 
     std::cout << "All AdCache test cases passed!" << std::endl;
     return 0;
